@@ -1,7 +1,10 @@
-const CACHE = "ibkr-gsk-dashboard-v15";
+const CACHE = "ibkr-gsk-dashboard-v16";
 const CORE = [
   "./",
   "./index.html",
+  "./assets/index-gsk16.js",
+  "./assets/importers-gsk16.js",
+  "./assets/index-Car3eacd.css",
   "./manifest.webmanifest",
   "./icons/gsk2-pwa-192-v5.png",
   "./icons/gsk2-pwa-512-v5.png",
@@ -15,7 +18,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))),
+    caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith("ibkr-gsk-dashboard-v") && key !== CACHE).map((key) => caches.delete(key)))),
   );
   self.clients.claim();
 });
